@@ -22,10 +22,14 @@ a{color:#125a52}header{margin-bottom:2rem}h1{font-size:2rem;line-height:1.2}
 .inspiration{background:#e9f2ec;border-radius:18px;padding:1rem 1.25rem;margin:0 0 1.5rem}.inspiration p{margin:.3rem 0}.inspiration a{font-weight:600}.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
 .card{display:block;padding:1.2rem;background:#ffffff;border:1px solid transparent;border-radius:22px;text-decoration:none;color:#204a52}
 .card:hover{background:#edf4ef}.card:focus-visible{outline:2px solid #145b56;outline-offset:3px}.card h2{margin:0 0 .5rem;border:0;padding:0}.card h2::after{content:none;display:none}.card p{margin:0}
+
+.top-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav-support{display:inline-flex;align-items:center;gap:6px;background:#ffcd32;color:#003d4c;border-radius:6px;padding:8px 12px;font-size:.95rem;font-weight:650;text-decoration:none;white-space:nowrap}
+.nav-support:hover{background:#f5bc18;color:#003d4c}
 </style>
 </head>
 <body>
-<header><p><a href="https://zivatabule.cz">Živá tabule ↗</a></p><h1>Tipy pro Živou tabuli</h1><p>Živá tabule nabízí nástroje. Tady najdete konkrétní nápady, jak s nimi učit – a krátké návody, abyste mohli rovnou začít.</p></header>
+<header><nav class="top-nav" aria-label="Hlavní navigace"><a href="https://zivatabule.cz">Živá tabule ↗</a><a class="nav-support" href="https://zivatabule.cz/podpora"><span aria-hidden="true">♥</span> Podpořte nás</a></nav><h1>Tipy pro Živou tabuli</h1><p>Živá tabule nabízí nástroje. Tady najdete konkrétní nápady, jak s nimi učit – a krátké návody, abyste mohli rovnou začít.</p></header>
 <main><section class="inspiration" aria-label="Tip na začátek"><p><strong>💡 Tip na začátek</strong></p><p id="daily-tip">{dailyTips[0].text} <a href={dailyTips[0].href}>{dailyTips[0].label}</a></p></section><div class="catalog">{tools.map(tool => <a class="card" href={tool.href}><h2>{tool.title}</h2><p>{tool.description}</p></a>)}</div></main>
 <Footer />
 <script>
