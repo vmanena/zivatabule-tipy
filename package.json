@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node -e \"const id=process.env.CF_PAGES_COMMIT_SHA; if(id) require('node:fs').writeFileSync('dist/build-id.txt',require('node:crypto').createHash('sha256').update(id).digest('hex'))\"",
     "preview": "astro preview"
   },
   "dependencies": {
